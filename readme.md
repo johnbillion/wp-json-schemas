@@ -12,7 +12,7 @@ This package provides well-documented JSON schemas that describe the shape of:
 
 The schemas in this library are used to generate [the WordPress TypeScript definitions provided by the `wp-types` package](https://www.npmjs.com/package/wp-types).
 
-The schemas were last updated for WordPress 7.1.
+The schemas were last updated for WordPress 7.2.
 
 ## What's included?
 
@@ -57,6 +57,8 @@ Route                                                   | Schema
 /wp/v2/categories/{id}                                  | `WP_REST_API_Category`
 /wp/v2/comments                                         | `WP_REST_API_Comments`
 /wp/v2/comments/{id}                                    | `WP_REST_API_Comment`
+/wp/v2/entity-actions                                   | `WP_REST_API_Entity_Actions`
+/wp/v2/entity-fields                                    | `WP_REST_API_Entity_Fields`
 /wp/v2/font-collections                                 | `WP_REST_API_Font_Collections`
 /wp/v2/font-collections/{slug}                          | `WP_REST_API_Font_Collection`
 /wp/v2/font-families                                    | `WP_REST_API_Font_Families`
@@ -193,13 +195,13 @@ npm install wp-json-schemas
 This package is versioned so that you can specify both the schema version and the WordPress branch version in a way that's compatible with semantic versioning. Given version `x.y.z`:
 
 * The major version number (`x`) indicates the schema version number, currently `4`
-* The minor version number (`y`) indicates the WordPress branch version number without its decimal place, eg. `71` for WordPress 7.1
+* The minor version number (`y`) indicates the WordPress branch version number without its decimal place, eg. `72` for WordPress 7.2
 * The patch version number (`z`) indicates the schema patch version number
 
 Examples:
 
 * `^4.0.0` - Schema version 4 for the latest WordPress version
-* `~4.71.0` - Schema version 4 for WordPress 7.1
+* `~4.72.0` - Schema version 4 for WordPress 7.2
 * `~3.57.0` - Schema version 3 for WordPress 5.7
 
 ## Breaking changes
