@@ -1,6 +1,6 @@
 {
 	"name": "wp-types",
-	"version": "4.72.0",
+	"version": "4.72.1",
 	"description": "TypeScript definitions of WordPress PHP objects and REST API responses.",
 	"main": "index.js",
 	"engines": {
