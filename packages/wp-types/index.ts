@@ -2451,6 +2451,35 @@ export interface WP_REST_API_Attachment {
 	 */
 	missing_image_sizes?: string[];
 	/**
+	 * EXIF orientation value. Values 1-8 follow the EXIF specification, where 1 means no rotation needed. Only present when using the 'edit' context and the attachment is an image.
+	 */
+	exif_orientation?: number;
+	/**
+	 * Encode quality (1-100) from the wp_editor_set_quality filter, resolved against the output MIME type. Only present when using the 'edit' context and the attachment is an image.
+	 */
+	image_quality?: {
+		/**
+		 * Quality for the full-size image.
+		 */
+		default: number;
+		/**
+		 * Per-size quality overrides, keyed by image size name, where the value differs from the default.
+		 */
+		sizes:
+			| {
+					[k: string]: number;
+			  }
+			| [];
+	};
+	/**
+	 * The output MIME type this image should be converted to, based on the image_editor_output_format filter. Null if no conversion is needed. Only present when using the 'edit' context and the attachment is an image.
+	 */
+	image_output_format?: string | null;
+	/**
+	 * Whether to use progressive/interlaced encoding when saving this image. Only present when using the 'edit' context and the attachment is an image.
+	 */
+	image_save_progressive?: boolean;
+	/**
 	 * Permalink template for the attachment. Only present when using the 'edit' context and the post type is public.
 	 */
 	permalink_template?: string;
