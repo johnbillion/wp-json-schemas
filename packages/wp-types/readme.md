@@ -73,8 +73,8 @@ Route                                                   | Schema
 /wp/v2/icons/{name}                                     | `WP_REST_API_Icon`
 /wp/v2/media                                            | `WP_REST_API_Attachments`
 /wp/v2/media/{id}                                       | `WP_REST_API_Attachment`
-/wp/v2/media/{id}/edit                                  | Todo
-/wp/v2/media/{id}/post-process                          | Todo
+/wp/v2/media/{id}/edit                                  | `WP_REST_API_Attachment`
+/wp/v2/media/{id}/post-process                          | `WP_REST_API_Attachment`
 /wp/v2/menu-items                                       | `WP_REST_API_Menu_Items`
 /wp/v2/menu-items/{id}                                  | `WP_REST_API_Menu_Item`
 /wp/v2/menu-items/{id}/autosaves                        | `WP_REST_API_Menu_Item_Autosaves`

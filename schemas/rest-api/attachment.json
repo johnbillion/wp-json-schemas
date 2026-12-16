@@ -239,6 +239,61 @@
 				"type": "string"
 			}
 		},
+		"exif_orientation": {
+			"readOnly": true,
+			"description": "EXIF orientation value. Values 1-8 follow the EXIF specification, where 1 means no rotation needed. Only present when using the 'edit' context and the attachment is an image.",
+			"type": "integer",
+			"minimum": 1
+		},
+		"image_quality": {
+			"readOnly": true,
+			"description": "Encode quality (1-100) from the wp_editor_set_quality filter, resolved against the output MIME type. Only present when using the 'edit' context and the attachment is an image.",
+			"type": "object",
+			"properties": {
+				"default": {
+					"description": "Quality for the full-size image.",
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 100
+				},
+				"sizes": {
+					"description": "Per-size quality overrides, keyed by image size name, where the value differs from the default.",
+					"oneOf": [
+						{
+							"type": "object",
+							"additionalProperties": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 100
+							}
+						},
+						{
+							"description": "An empty PHP array is encoded as an empty JSON array.",
+							"type": "array",
+							"maxItems": 0
+						}
+					]
+				}
+			},
+			"required": [
+				"default",
+				"sizes"
+			],
+			"additionalProperties": false
+		},
+		"image_output_format": {
+			"readOnly": true,
+			"description": "The output MIME type this image should be converted to, based on the image_editor_output_format filter. Null if no conversion is needed. Only present when using the 'edit' context and the attachment is an image.",
+			"type": [
+				"string",
+				"null"
+			]
+		},
+		"image_save_progressive": {
+			"readOnly": true,
+			"description": "Whether to use progressive/interlaced encoding when saving this image. Only present when using the 'edit' context and the attachment is an image.",
+			"type": "boolean"
+		},
 		"permalink_template": {
 			"readOnly": true,
 			"description": "Permalink template for the attachment. Only present when using the 'edit' context and the post type is public.",

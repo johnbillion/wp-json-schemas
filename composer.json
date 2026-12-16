@@ -23,6 +23,7 @@
 		"php": "^7 || ^8"
 	},
 	"require-dev": {
+		"ext-gd": "*",
 		"ext-sqlite3": "*",
 		"ext-pdo_sqlite": "*",
 		"ergebnis/json-printer": "^3.5",

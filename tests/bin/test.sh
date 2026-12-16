@@ -91,6 +91,8 @@ do
 done
 
 # Validation for REST API entities that don't have a directly corresponding collection:
+validate_schema schemas/rest-api/attachment.json &
+pids+=($!)
 validate_schema schemas/rest-api/global-style-variation.json &
 pids+=($!)
 validate_schema schemas/rest-api/global-style-config.json &
