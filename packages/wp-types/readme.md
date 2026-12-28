@@ -146,6 +146,7 @@ Route                                                   | Schema
 /wp/v2/widgets/{id}                                     | Todo
 /wp/v2/wp_pattern_category                              | Todo
 /wp/v2/wp_pattern_category/{id}                         | Todo
+Any permanently deleted item                            | `WP_REST_API_Deleted<T>`
 Any enveloped REST API response                         | `WP_REST_API_Envelope<T>`
 Any REST API error                                      | `WP_REST_API_Error`
 
@@ -218,7 +219,9 @@ import type {
 	WP_REST_API_Posts,
 	WP_REST_API_Users,
 	WP_REST_API_Attachments,
+	WP_REST_API_Tag,
 	WP_REST_API_Tags,
+	WP_REST_API_Deleted,
 	WP_REST_API_Envelope,
 	WP_REST_API_Error,
 } from 'wp-types';
@@ -236,6 +239,12 @@ const api: Promise<WP_REST_API_Users> = wp.apiFetch( {
 // Media attachments:
 const api: Promise<WP_REST_API_Attachments> = wp.apiFetch( {
 	path: '/wp/v2/media/',
+} );
+
+// Permanently deleted items:
+const api: Promise<WP_REST_API_Deleted<WP_REST_API_Tag>> = wp.apiFetch( {
+	path: '/wp/v2/tags/123?force=true',
+	method: 'DELETE',
 } );
 
 // Enveloped responses (with `?_envelope`):
