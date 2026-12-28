@@ -1,0 +1,28 @@
+{
+	"$schema": "https://json-schema.org/draft/2019-09/hyper-schema",
+	"$id": "https://raw.githubusercontent.com/johnbillion/wp-json-schemas/trunk/schemas/rest-api/encoded-widget.json",
+	"title": "WP_REST_API_Encoded_Widget",
+	"description": "The result of encoding widget form data into instance settings in a REST API context.",
+	"type": "object",
+	"readOnly": true,
+	"required": [
+		"form",
+		"preview",
+		"instance"
+	],
+	"properties": {
+		"form": {
+			"description": "HTML representation of the widget admin form.",
+			"type": "string",
+			"contentMediaType": "text/html"
+		},
+		"preview": {
+			"description": "HTML representation of the widget.",
+			"type": "string",
+			"contentMediaType": "text/html"
+		},
+		"instance": {
+			"$ref": "properties/widget-instance.json"
+		}
+	}
+}

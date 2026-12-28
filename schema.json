@@ -134,6 +134,9 @@
 				"Comments": {
 					"$ref": "schemas/rest-api/collections/comments.json"
 				},
+				"Encoded_Widget": {
+					"$ref": "schemas/rest-api/encoded-widget.json"
+				},
 				"Entity_Actions": {
 					"$ref": "schemas/rest-api/entity-actions.json"
 				},
@@ -245,6 +248,9 @@
 				"Rendered_Block": {
 					"$ref": "schemas/rest-api/rendered-block.json"
 				},
+				"Rendered_Widget": {
+					"$ref": "schemas/rest-api/rendered-widget.json"
+				},
 				"Revision": {
 					"$ref": "schemas/rest-api/revision.json"
 				},
@@ -335,6 +341,18 @@
 				"View_Config": {
 					"$ref": "schemas/rest-api/view-config.json"
 				},
+				"Widget_Type": {
+					"$ref": "schemas/rest-api/widget-type.json"
+				},
+				"Widget_Types": {
+					"$ref": "schemas/rest-api/collections/widget-types.json"
+				},
+				"Widget": {
+					"$ref": "schemas/rest-api/widget.json"
+				},
+				"Widgets": {
+					"$ref": "schemas/rest-api/collections/widgets.json"
+				},
 				"Error": {
 					"$ref": "schemas/rest-api/error.json"
 				}
@@ -360,6 +378,7 @@
 				"Category",
 				"Comment",
 				"Comments",
+				"Encoded_Widget",
 				"Entity_Actions",
 				"Entity_Fields",
 				"Font_Collection",
@@ -397,6 +416,7 @@
 				"Post",
 				"Posts",
 				"Rendered_Block",
+				"Rendered_Widget",
 				"Revision",
 				"Revisions",
 				"Search_Result",
@@ -427,6 +447,10 @@
 				"User",
 				"Users",
 				"View_Config",
+				"Widget_Type",
+				"Widget_Types",
+				"Widget",
+				"Widgets",
 				"Error"
 			],
 			"additionalProperties": false

@@ -1,0 +1,73 @@
+{
+	"$schema": "https://json-schema.org/draft/2019-09/hyper-schema",
+	"$id": "https://raw.githubusercontent.com/johnbillion/wp-json-schemas/trunk/schemas/rest-api/widget-type.json",
+	"title": "WP_REST_API_Widget_Type",
+	"description": "A widget type object in a REST API context.",
+	"type": "object",
+	"readOnly": true,
+	"required": [
+		"id",
+		"name",
+		"description",
+		"is_multi",
+		"classname"
+	],
+	"properties": {
+		"id": {
+			"description": "Unique slug identifying the widget type.",
+			"type": "string",
+			"readOnly": true
+		},
+		"name": {
+			"description": "Human-readable name identifying the widget type.",
+			"type": "string",
+			"default": "",
+			"readOnly": true
+		},
+		"description": {
+			"description": "Description of the widget.",
+			"type": "string",
+			"default": ""
+		},
+		"is_multi": {
+			"description": "Whether the widget supports multiple instances.",
+			"type": "boolean",
+			"readOnly": true
+		},
+		"classname": {
+			"description": "Class name.",
+			"type": "string",
+			"default": "",
+			"readOnly": true
+		},
+		"_links": {
+			"$ref": "properties/object-links.json"
+		}
+	},
+	"links": [
+		{
+			"rel": "self",
+			"href": "/wp/v2/widget-types/{id}",
+			"hrefSchema": {
+				"properties": {
+					"id": {
+						"$ref": "#/properties/id"
+					}
+				}
+			},
+			"targetSchema": {
+				"$ref": "#"
+			}
+		},
+		{
+			"rel": "collection",
+			"href": "/wp/v2/widget-types",
+			"targetSchema": {
+				"type": "array",
+				"items": {
+					"$ref": "#"
+				}
+			}
+		}
+	]
+}

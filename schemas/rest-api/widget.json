@@ -1,0 +1,94 @@
+{
+	"$schema": "https://json-schema.org/draft/2019-09/hyper-schema",
+	"$id": "https://raw.githubusercontent.com/johnbillion/wp-json-schemas/trunk/schemas/rest-api/widget.json",
+	"title": "WP_REST_API_Widget",
+	"description": "A widget object in a REST API context.",
+	"type": "object",
+	"required": [
+		"id",
+		"id_base",
+		"sidebar",
+		"rendered"
+	],
+	"properties": {
+		"id": {
+			"description": "Unique identifier for the widget.",
+			"type": "string"
+		},
+		"id_base": {
+			"description": "The type of the widget. Corresponds to ID in widget-types endpoint.",
+			"type": "string"
+		},
+		"sidebar": {
+			"description": "The sidebar the widget belongs to.",
+			"type": "string",
+			"default": "wp_inactive_widgets"
+		},
+		"rendered": {
+			"description": "HTML representation of the widget. Empty when the widget is inactive.",
+			"type": "string",
+			"contentMediaType": "text/html",
+			"readOnly": true
+		},
+		"rendered_form": {
+			"description": "HTML representation of the widget admin form. Null if the widget has no form. Only present when using the 'edit' context.",
+			"type": [
+				"string",
+				"null"
+			],
+			"contentMediaType": "text/html",
+			"readOnly": true
+		},
+		"instance": {
+			"description": "Instance settings of the widget. Null if the widget does not extend WP_Widget. Only present when using the 'edit' context.",
+			"oneOf": [
+				{
+					"$ref": "properties/widget-instance.json"
+				},
+				{
+					"type": "null"
+				}
+			],
+			"default": null
+		},
+		"_embedded": {
+			"description": "The embedded representation of relations. Only present when the '_embed' query parameter is set.",
+			"type": "object",
+			"properties": {
+				"about": {
+					"description": "The type of the widget.",
+					"type": "array"
+				}
+			}
+		},
+		"_links": {
+			"$ref": "properties/object-links.json"
+		}
+	},
+	"links": [
+		{
+			"rel": "self",
+			"href": "/wp/v2/widgets/{id}",
+			"hrefSchema": {
+				"properties": {
+					"id": {
+						"$ref": "#/properties/id"
+					}
+				}
+			},
+			"targetSchema": {
+				"$ref": "#"
+			}
+		},
+		{
+			"rel": "collection",
+			"href": "/wp/v2/widgets",
+			"targetSchema": {
+				"type": "array",
+				"items": {
+					"$ref": "#"
+				}
+			}
+		}
+	]
+}

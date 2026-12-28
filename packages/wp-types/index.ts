@@ -566,6 +566,14 @@ export type WP_REST_API_View_Config_Form_Layout =
  * A field in a form configuration, either a field ID or an object describing the field and its children.
  */
 export type WP_REST_API_View_Config_Form_Field = string | WP_REST_API_View_Config_Form_Field_Object;
+/**
+ * A collection of widget type objects in a REST API context.
+ */
+export type WP_REST_API_Widget_Types = WP_REST_API_Widget_Type[];
+/**
+ * A collection of widget objects in a REST API context.
+ */
+export type WP_REST_API_Widgets = WP_REST_API_Widget[];
 
 /**
  * WordPress is open source software you can use to create a beautiful website, blog, or app.
@@ -610,6 +618,7 @@ export interface WP {
 		Category: WP_REST_API_Category;
 		Comment: WP_REST_API_Comment;
 		Comments: WP_REST_API_Comments;
+		Encoded_Widget: WP_REST_API_Encoded_Widget;
 		Entity_Actions: WP_REST_API_Entity_Actions;
 		Entity_Fields: WP_REST_API_Entity_Fields;
 		Font_Collection: WP_REST_API_Font_Collection;
@@ -647,6 +656,7 @@ export interface WP {
 		Post: WP_REST_API_Post;
 		Posts: WP_REST_API_Posts;
 		Rendered_Block: WP_REST_API_Rendered_Block;
+		Rendered_Widget: WP_REST_API_Rendered_Widget;
 		Revision: WP_REST_API_Revision;
 		Revisions: WP_REST_API_Revisions;
 		Search_Result: WP_REST_API_Search_Result;
@@ -677,6 +687,10 @@ export interface WP {
 		User: WP_REST_API_User;
 		Users: WP_REST_API_Users;
 		View_Config: WP_REST_API_View_Config;
+		Widget_Type: WP_REST_API_Widget_Type;
+		Widget_Types: WP_REST_API_Widget_Types;
+		Widget: WP_REST_API_Widget;
+		Widgets: WP_REST_API_Widgets;
 		Error: WP_REST_API_Error;
 	};
 }
@@ -3217,6 +3231,40 @@ export interface WP_REST_API_Comment {
 	[k: string]: unknown;
 }
 /**
+ * The result of encoding widget form data into instance settings in a REST API context.
+ */
+export interface WP_REST_API_Encoded_Widget {
+	/**
+	 * HTML representation of the widget admin form.
+	 */
+	form: string;
+	/**
+	 * HTML representation of the widget.
+	 */
+	preview: string;
+	instance: WP_REST_API_Widget_Instance;
+	[k: string]: unknown;
+}
+/**
+ * The instance settings of a widget in a REST API context.
+ */
+export interface WP_REST_API_Widget_Instance {
+	/**
+	 * Base64 encoded representation of the instance settings.
+	 */
+	encoded: string;
+	/**
+	 * Cryptographic hash of the instance settings.
+	 */
+	hash: string;
+	/**
+	 * Unencoded instance settings. Only present when the widget type supports showing its instance in the REST API.
+	 */
+	raw?: {
+		[k: string]: unknown;
+	};
+}
+/**
  * The actions registered for an entity type in a REST API context.
  */
 export interface WP_REST_API_Entity_Actions {
@@ -4453,6 +4501,16 @@ export interface WP_REST_API_Rendered_Block {
 	[k: string]: unknown;
 }
 /**
+ * A rendered widget preview in a REST API context.
+ */
+export interface WP_REST_API_Rendered_Widget {
+	/**
+	 * A complete HTML document containing a preview of the widget.
+	 */
+	preview: string;
+	[k: string]: unknown;
+}
+/**
  * A search result in a REST API context.
  */
 export interface WP_REST_API_Search_Result {
@@ -5535,6 +5593,74 @@ export interface WP_REST_API_View_Config_Form_Field_Object {
 	description?: string;
 	layout?: WP_REST_API_View_Config_Form_Layout;
 	children?: WP_REST_API_View_Config_Form_Field[];
+}
+/**
+ * A widget type object in a REST API context.
+ */
+export interface WP_REST_API_Widget_Type {
+	/**
+	 * Unique slug identifying the widget type.
+	 */
+	id: string;
+	/**
+	 * Human-readable name identifying the widget type.
+	 */
+	name: string;
+	/**
+	 * Description of the widget.
+	 */
+	description: string;
+	/**
+	 * Whether the widget supports multiple instances.
+	 */
+	is_multi: boolean;
+	/**
+	 * Class name.
+	 */
+	classname: string;
+	_links?: WP_REST_API_Object_Links;
+	[k: string]: unknown;
+}
+/**
+ * A widget object in a REST API context.
+ */
+export interface WP_REST_API_Widget {
+	/**
+	 * Unique identifier for the widget.
+	 */
+	id: string;
+	/**
+	 * The type of the widget. Corresponds to ID in widget-types endpoint.
+	 */
+	id_base: string;
+	/**
+	 * The sidebar the widget belongs to.
+	 */
+	sidebar: string;
+	/**
+	 * HTML representation of the widget. Empty when the widget is inactive.
+	 */
+	rendered: string;
+	/**
+	 * HTML representation of the widget admin form. Null if the widget has no form. Only present when using the 'edit' context.
+	 */
+	rendered_form?: string | null;
+	/**
+	 * Instance settings of the widget. Null if the widget does not extend WP_Widget. Only present when using the 'edit' context.
+	 */
+	instance?: WP_REST_API_Widget_Instance | null;
+	/**
+	 * The embedded representation of relations. Only present when the '_embed' query parameter is set.
+	 */
+	_embedded?: {
+		/**
+		 * The type of the widget.
+		 */
+		about?: unknown[];
+		[k: string]: unknown;
+	};
+	_links?: WP_REST_API_Object_Links;
+	[k: string]: unknown;
 }
 /**
  * A REST API error response.
