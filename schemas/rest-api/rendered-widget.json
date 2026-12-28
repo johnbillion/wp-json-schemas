@@ -1,0 +1,18 @@
+{
+	"$schema": "https://json-schema.org/draft/2019-09/hyper-schema",
+	"$id": "https://raw.githubusercontent.com/johnbillion/wp-json-schemas/trunk/schemas/rest-api/rendered-widget.json",
+	"title": "WP_REST_API_Rendered_Widget",
+	"description": "A rendered widget preview in a REST API context.",
+	"type": "object",
+	"readOnly": true,
+	"required": [
+		"preview"
+	],
+	"properties": {
+		"preview": {
+			"description": "A complete HTML document containing a preview of the widget.",
+			"type": "string",
+			"contentMediaType": "text/html"
+		}
+	}
+}

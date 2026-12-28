@@ -105,6 +105,14 @@ validate_schema schemas/rest-api/entity-actions.json &
 pids+=($!)
 validate_schema schemas/rest-api/entity-fields.json &
 pids+=($!)
+validate_schema schemas/rest-api/widget.json &
+pids+=($!)
+validate_schema schemas/rest-api/widget-type.json &
+pids+=($!)
+validate_schema schemas/rest-api/encoded-widget.json &
+pids+=($!)
+validate_schema schemas/rest-api/rendered-widget.json &
+pids+=($!)
 
 # Wait for all parallel validation jobs to complete and capture exit codes
 for pid in "${pids[@]}"

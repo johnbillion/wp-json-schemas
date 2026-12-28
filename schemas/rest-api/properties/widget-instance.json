@@ -1,0 +1,27 @@
+{
+	"$schema": "https://json-schema.org/draft/2019-09/hyper-schema",
+	"$id": "https://raw.githubusercontent.com/johnbillion/wp-json-schemas/trunk/schemas/rest-api/properties/widget-instance.json",
+	"title": "WP_REST_API_Widget_Instance",
+	"description": "The instance settings of a widget in a REST API context.",
+	"type": "object",
+	"required": [
+		"encoded",
+		"hash"
+	],
+	"properties": {
+		"encoded": {
+			"description": "Base64 encoded representation of the instance settings.",
+			"type": "string"
+		},
+		"hash": {
+			"description": "Cryptographic hash of the instance settings.",
+			"type": "string"
+		},
+		"raw": {
+			"description": "Unencoded instance settings. Only present when the widget type supports showing its instance in the REST API.",
+			"type": "object",
+			"additionalProperties": true
+		}
+	},
+	"additionalProperties": false
+}

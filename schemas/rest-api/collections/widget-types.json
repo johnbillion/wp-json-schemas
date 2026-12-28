@@ -1,0 +1,19 @@
+{
+	"$schema": "https://json-schema.org/draft/2019-09/hyper-schema",
+	"$id": "https://raw.githubusercontent.com/johnbillion/wp-json-schemas/trunk/schemas/rest-api/collections/widget-types.json",
+	"title": "WP_REST_API_Widget_Types",
+	"description": "A collection of widget type objects in a REST API context.",
+	"type": "array",
+	"items": {
+		"$ref": "../widget-type.json"
+	},
+	"links": [
+		{
+			"rel": "self",
+			"href": "/wp/v2/widget-types",
+			"targetSchema": {
+				"$ref": "#"
+			}
+		}
+	]
+}

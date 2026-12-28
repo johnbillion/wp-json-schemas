@@ -138,12 +138,12 @@ Route                                                   | Schema
 /wp/v2/users/({id}\|me)/application-passwords/{uuid}    | `WP_REST_API_Application_Password`
 /wp/v2/users/({id}\|me)/application-passwords/introspect| `WP_REST_API_Application_Password`
 /wp/v2/view-config                                      | `WP_REST_API_View_Config`
-/wp/v2/widget-types                                     | Todo
-/wp/v2/widget-types/{id}                                | Todo
-/wp/v2/widget-types/{id}/encode                         | Todo
-/wp/v2/widget-types/{id}/render                         | Todo
-/wp/v2/widgets                                          | Todo
-/wp/v2/widgets/{id}                                     | Todo
+/wp/v2/widget-types                                     | `WP_REST_API_Widget_Types`
+/wp/v2/widget-types/{id}                                | `WP_REST_API_Widget_Type`
+/wp/v2/widget-types/{id}/encode                         | `WP_REST_API_Encoded_Widget`
+/wp/v2/widget-types/{id}/render                         | `WP_REST_API_Rendered_Widget`
+/wp/v2/widgets                                          | `WP_REST_API_Widgets`
+/wp/v2/widgets/{id}                                     | `WP_REST_API_Widget`
 /wp/v2/wp_pattern_category                              | Todo
 /wp/v2/wp_pattern_category/{id}                         | Todo
 Any enveloped REST API response                         | `WP_REST_API_Envelope<T>`
