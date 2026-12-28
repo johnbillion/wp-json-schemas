@@ -32,6 +32,20 @@ $tag_edit_data = get_rest_response( 'GET', '/wp/v2/tags', [
 	'per_page' => 100,
 ] );
 
+get_rest_response( 'POST', '/wp/v2/wp_pattern_category', [
+	'name'        => 'Test Pattern Category',
+	'description' => 'I am a pattern category',
+] );
+
+$pattern_category_view_data = get_rest_response( 'GET', '/wp/v2/wp_pattern_category', [
+	'context' => 'view',
+	'per_page' => 100,
+] );
+$pattern_category_edit_data = get_rest_response( 'GET', '/wp/v2/wp_pattern_category', [
+	'context' => 'edit',
+	'per_page' => 100,
+] );
+
 save_rest_array( [
 	$category_view_data,
 	$category_edit_data,
@@ -47,4 +61,6 @@ save_rest_array( [
 	$category_edit_data,
 	$tag_view_data,
 	$tag_edit_data,
+	$pattern_category_view_data,
+	$pattern_category_edit_data,
 ], 'terms' );

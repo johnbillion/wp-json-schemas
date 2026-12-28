@@ -8,6 +8,7 @@
 		"post_tag",
 		"nav_menu",
 		"post_format",
+		"wp_pattern_category",
 		"wp_template_part_area",
 		"wp_theme"
 	],
@@ -16,6 +17,7 @@
 		"post_tag",
 		"nav_menu",
 		"post_format",
+		"wp_pattern_category",
 		"wp_template_part_area",
 		"wp_theme"
 	]

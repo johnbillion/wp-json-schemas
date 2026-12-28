@@ -5718,6 +5718,7 @@ export const enum WP_Taxonomy_Name {
 	post_tag = "post_tag",
 	nav_menu = "nav_menu",
 	post_format = "post_format",
+	wp_pattern_category = "wp_pattern_category",
 	wp_template_part_area = "wp_template_part_area",
 	wp_theme = "wp_theme",
 }

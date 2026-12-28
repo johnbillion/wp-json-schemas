@@ -144,8 +144,8 @@ Route                                                   | Schema
 /wp/v2/widget-types/{id}/render                         | `WP_REST_API_Rendered_Widget`
 /wp/v2/widgets                                          | `WP_REST_API_Widgets`
 /wp/v2/widgets/{id}                                     | `WP_REST_API_Widget`
-/wp/v2/wp_pattern_category                              | Todo
-/wp/v2/wp_pattern_category/{id}                         | Todo
+/wp/v2/wp_pattern_category                              | `WP_REST_API_Terms`
+/wp/v2/wp_pattern_category/{id}                         | `WP_REST_API_Term`
 Any permanently deleted item                            | `WP_REST_API_Deleted<T>`
 Any enveloped REST API response                         | `WP_REST_API_Envelope<T>`
 Any REST API error                                      | `WP_REST_API_Error`
